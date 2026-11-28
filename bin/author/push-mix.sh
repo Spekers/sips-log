@@ -7,12 +7,14 @@
 #   push-mix.sh mixes/<mix>.md --dry-run                       print what would be sent
 #
 # Afterwards the "mixcloud" and "cover" keys in the mix's front matter point to
-# Mixcloud. The access token comes from the macOS Keychain, see mixcloud-login.sh.
+# Mixcloud. The personal access token comes from the macOS Keychain (service
+# "sips-log-mixcloud"); it expires, so replace it there when Mixcloud refuses it.
 
 set -e
 cd "$(dirname "$0")"/../../
 
 API="https://api.mixcloud.com"
+UPLOAD_API="https://upload-api.mixcloud.com"
 KEYCHAIN_SERVICE="sips-log-mixcloud"
 
 MIX_PATH="$1"
@@ -104,7 +106,8 @@ done <<< "$SECTIONS"
 if [ -n "$MIX_KEY" ]; then
 	ENDPOINT="$API/upload${MIX_KEY}edit/"
 else
-	ENDPOINT="$API/upload/"
+	# New uploads go to their own host: api.mixcloud.com refuses bodies over 200 MB
+	ENDPOINT="$UPLOAD_API/"
 fi
 
 if [ -n "$DRY_RUN" ]; then
@@ -114,12 +117,14 @@ if [ -n "$DRY_RUN" ]; then
 fi
 
 TOKEN=$(security find-generic-password -s "$KEYCHAIN_SERVICE" -w 2>/dev/null) || {
-	echo "no Mixcloud token in the Keychain, run ./bin/author/mixcloud-login.sh first" >&2
+	echo "no Mixcloud token in the Keychain. Create a \"Read and write\" personal access token" >&2
+	echo "at https://www.mixcloud.com/developers/ and store it with:" >&2
+	echo "  security add-generic-password -U -s $KEYCHAIN_SERVICE -a mixcloud -w '<token>'" >&2
 	exit 1
 }
 
 echo "pushing $NAME to Mixcloud..."
-RESPONSE=$(curl -sS --progress-bar "${FORM[@]}" "$ENDPOINT?access_token=$TOKEN")
+RESPONSE=$(curl -sS --progress-bar -H "Authorization: Bearer $TOKEN" "${FORM[@]}" "$ENDPOINT")
 
 if [ "$(echo "$RESPONSE" | jq -r '.result.success // false')" != "true" ]; then
 	echo "Mixcloud refused the push:" >&2
