@@ -6,8 +6,6 @@
 ---
 # On Sakamoto's Opus
 
-[comment]: <TODO: add link to tribute mixtape>
-
 @marginnote: <img src="/img/post/sakamoto/Ryuichi_Sakamoto_side.jpg" alt="Black and white picture of Ryuichi Sakamoto looking to the side"/>
 
 For the past few weeks, I've been going down the Ryuichi Sakamoto rabbit hole. I have gone through his albums, one by one, reading Wikipedia page after Wikipedia page trying to understand the full picture of this man. It started with me discovering "[Diabaram](https://youtu.be/19qDm_3ATJo)" a year ago now. There is just nothing like it. Which led me to Derrick's [introduction](https://youtu.be/r4Osxyp0fTY) where he puts him up there with a lot of greats. I thought, "I should check him out" and with every song I digested I got hungry for more. Which is why we are now here.
