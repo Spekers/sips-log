@@ -90,4 +90,19 @@ At the end of *Opus*, the camera stays fixed on the piano he was playing. We see
 Ars longa, vita brevis
 </p>
 
-[comment]: <TODO: add review on biography>
+**P.S : *On Music Sets You Free***
+
+I read this book as part of my deep dive into Sakamoto's life. I've listened to his music over and over, watched *Coda* and *Opus* many times. It seemed only necessary to read his memoir.
+
+At first, it reads like a list. He lists off what he has done, how they were done, and why. I was hoping for more insight into how the man thought. However, slowly, you realise that with the wealth of projects he's been a part of, music he's written, plays performed, shows hosted, ... you get a complete picture of this man. He did because he thought. He consumed to produce. He lived with endless curiosity and couldn't help putting his spin on it.
+
+I have an enormous amount of admiration for this man. He wasn't perfect, probably a little arrogant and stubborn, but he inspires me to be curious and do something about it.
+
+I think the editor *Masafumi Suzuki* put it best:
+
+> Sakamoto was the word for those who have no words, who cannot speak. He was the sound of that which makes no sound, which cannot make a noise. He was the music of what falls outside the musical. Turning his ear to the speechless, to the unspeakable, Sakamoto spoke. That's who he was, a free spirit who inspired those who knew no freedom to believe. I think this freedom is what made him a musician. After all, music sets you free.
+> 
+> Sakamoto is already gone.
+> 
+> Which leaves us all to become "Sakamoto."
+> Just as Sakamoto harbored the spirits of Bach and Debussy, of Tarkovsky and Takemitsu, Bertolucci, Deleuze, and Godard, just as he held the spirits of the ancients who lived on this earth before people found language, souls who watched the sunrise with an unfaltering eye, surely we too have some aspect of the Sakamoto spirit in our hearts. In that case, every one of us (in our own way) can live as Sakamoto lived. That his spirit may live on—for well beyond two hundred and ten years.
