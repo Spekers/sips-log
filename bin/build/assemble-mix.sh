@@ -13,11 +13,49 @@ MIX_TIMESTAMP=$(echo "$MIX_NAME" | cut -d- -f1)
 MIX_DATE=$(TZ="$MIX_TIMEZONE" date -d @"$MIX_TIMESTAMP" +"%A %B %-d, %Y")
 MIX_COVER=$(echo "$MIX_FRONT_MATTER" | jq -r .cover)
 MIX_MIXCLOUD=$(echo "$MIX_FRONT_MATTER" | jq -r '.mixcloud // empty')
+# "youtube": "<video id>" embeds a YouTube video instead of Mixcloud.
+# "youtube": "" publishes the page without a player until the video is up.
+MIX_HAS_YOUTUBE=$(echo "$MIX_FRONT_MATTER" | jq -r 'has("youtube")')
+MIX_YOUTUBE=$(echo "$MIX_FRONT_MATTER" | jq -r '.youtube // empty')
 
-if [ -z "$MIX_MIXCLOUD" ]; then
+if [ -z "$MIX_MIXCLOUD" ] && [ "$MIX_HAS_YOUTUBE" != "true" ]; then
 	echo "$MIX_PATH has no mixcloud key, push it first: ./bin/author/push-mix.sh $MIX_PATH <audio> <cover>" >&2
+	echo "(or add a \"youtube\" key to the front matter for a YouTube-hosted mix)" >&2
 	exit 1
 fi
+
+if [ -n "$MIX_MIXCLOUD" ]; then
+	MIX_PLAYER_HTML='	<div class="window">
+		<div class="title-bar"><div class="title-bar-text">Windows Media Player</div></div>
+		<div class="window-body player">
+			<iframe class="mix-embed" title="Mixcloud player" allow="encrypted-media" src="https://www.mixcloud.com/widget/iframe/?hide_cover=1&hide_artwork=1&mini=1&feed='"$MIX_MIXCLOUD"'"></iframe>
+			<script defer src="https://widget.mixcloud.com/media/js/widgetApi.js"></script>
+			<script defer src="/mix.min.js"></script>
+		</div>
+	</div>'
+elif [ -n "$MIX_YOUTUBE" ]; then
+	MIX_PLAYER_HTML='	<div class="window">
+		<div class="title-bar"><div class="title-bar-text">Windows Media Player</div></div>
+		<div class="window-body player">
+			<iframe class="mix-embed youtube" title="YouTube player" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/'"$MIX_YOUTUBE"'"></iframe>
+		</div>
+	</div>'
+else
+	MIX_PLAYER_HTML=''
+fi
+
+# Local covers (e.g. /img/...) get the webp the build generates next to them.
+case "$MIX_COVER" in
+	/*.png|/*.jpg|/*.jpeg)
+		MIX_COVER_HTML="			<picture>
+				<source type=\"image/webp\" srcset=\"${MIX_COVER%.*}.webp\"/>
+				<img class=\"cover\" src=\"$MIX_COVER\" alt=\"★MIX_TITLE★ cover\"/>
+			</picture>"
+		;;
+	*)
+		MIX_COVER_HTML="			<img class=\"cover\" src=\"$MIX_COVER\" alt=\"★MIX_TITLE★ cover\"/>"
+		;;
+esac
 
 mkdir -p "$(dirname "$OUT_FILE")"
 
@@ -40,7 +78,21 @@ extract_section() {
 DESCRIPTION_MD=$(extract_section "Description")
 TRACKLIST_MD=$(extract_section "Tracklist")
 
+SHOW_NOTES_MD=$(extract_section "Show Notes")
+
 DESCRIPTION_HTML=$(echo "$DESCRIPTION_MD" | pandoc --from=markdown --to=html)
+
+if [ -n "$(echo "$SHOW_NOTES_MD" | tr -d '[:space:]')" ]; then
+	# hard_line_breaks keeps each **heading** on its own line above its paragraph
+	SHOW_NOTES_HTML="	<div class=\"window\">
+		<div class=\"title-bar\"><div class=\"title-bar-text\">Show Notes</div></div>
+		<div class=\"window-body show-notes\">
+$(echo "$SHOW_NOTES_MD" | pandoc --from=markdown+hard_line_breaks --to=html)
+		</div>
+	</div>"
+else
+	SHOW_NOTES_HTML=''
+fi
 
 TRACKLIST_HTML=$(echo "$TRACKLIST_MD" | awk '
 	/^[[:space:]]*-[[:space:]]+[0-9]+:[0-9]+/ {
@@ -52,6 +104,13 @@ TRACKLIST_HTML=$(echo "$TRACKLIST_MD" | awk '
 		rest = line
 		sub(/^[^[:space:]]+[[:space:]]+((—|-)[[:space:]]+)?/, "", rest)
 		printf "<li><span class=\"ts\">%s</span><span>%s</span></li>\n", ts, rest
+		next
+	}
+	# tracks without a timestamp yet
+	/^[[:space:]]*-[[:space:]]+/ {
+		line = $0
+		sub(/^[[:space:]]*-[[:space:]]+/, "", line)
+		printf "<li><span>%s</span></li>\n", line
 	}
 ')
 
@@ -60,15 +119,17 @@ CONTENT=$(cat ./parts/mix.html)
 # Use python for safe replacement (avoids sed escaping hell with URLs and HTML)
 CONTENT=$(MIX_TITLE="$MIX_TITLE" \
 	MIX_DATE="$MIX_DATE" \
-	MIX_COVER="$MIX_COVER" \
-	MIX_MIXCLOUD="$MIX_MIXCLOUD" \
+	MIX_COVER_HTML="$MIX_COVER_HTML" \
+	MIX_PLAYER="$MIX_PLAYER_HTML" \
 	MIX_DESCRIPTION="$DESCRIPTION_HTML" \
+	MIX_SHOW_NOTES="$SHOW_NOTES_HTML" \
 	MIX_TRACKLIST="$TRACKLIST_HTML" \
 	CONTENT="$CONTENT" \
 	python3 -c '
 import os
 c = os.environ["CONTENT"]
-for k in ["MIX_TITLE","MIX_DATE","MIX_COVER","MIX_MIXCLOUD","MIX_DESCRIPTION","MIX_TRACKLIST"]:
+# MIX_TITLE last: the cover HTML contains a title placeholder
+for k in ["MIX_DATE","MIX_COVER_HTML","MIX_PLAYER","MIX_DESCRIPTION","MIX_SHOW_NOTES","MIX_TRACKLIST","MIX_TITLE"]:
 	c = c.replace("★"+k+"★", os.environ[k])
 print(c)
 ')
