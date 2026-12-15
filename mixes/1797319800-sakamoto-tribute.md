@@ -2,7 +2,7 @@
 {
 	"timezone": "CET",
 	"cover": "/img/other/cover-sakamoto-mix.png",
-	"youtube": ""
+	"youtube": "https://youtu.be/HDX08340AvY"
 }
 ---
 # A Tribute to Sakamoto
@@ -78,23 +78,23 @@ Async is unusually textural, featuring both acoustic and electronic elements, pl
 Sakamoto’s final solo studio album. Recorded as an intimate audio diary between March 2021 and 2022 while living with stage-four cancer, the album strips his music back to minimal piano, synthesizer, room space, and unpolished human presence. Sakamoto writes at the end of his memoir *Music Sets You Free*: “At first, I called the album *12 Sketches*, but my partner encouraged me to drop the sketches part and make it simply *12*. It just so happens that I picked a grouping of twelve songs, but as it turns out, this number does a great job of embodying the theme of "time" that has been my focus for the past several years. Twelve months in a year, twelve-hour markers on a clock. In Eastern cultures, the zodiac moves in a twelve-year cycle. Most of our lives revolve around the base-ten decimal system, but when it comes to keeping time, the base-twelve system stands as an exception. I could append a lengthy postscript, adding in all kinds of spare thoughts, but unlike all of the other albums that I've ever released, this one wasn't built around a rigid central concept. I just took whatever I recorded, fooling around on the synthesizers and piano, and assembled it into an album. And that was that. With where I'm at right now, this kind of music, unadorned and raw, feels just right. For the time being, that's the end of my story.”
 
 ## Tracklist
-- Ryuichi Sakamoto - Plastic Bamboo
-- Ryuichi Sakamoto - riot in Lagos
-- Ryuichi Sakamoto - Venezia
-- Ryuichi Sakamoto - Merry Christmas Mr. Lawrence
-- Ryuichi Sakamoto - A Rain Song
-- Ryuichi Sakamoto - Kodo Kogen
-- Ryuichi Sakamoto - Risky
-- Ryuichi Sakamoto - Diabaram
-- Ryuichi Sakamoto - Triste
-- Ryuichi Sakamoto - Psychedelic Afternoon
-- Ryuichi Sakamoto - A Day in the Park
-- Ryuichi Sakamoto - Bibo No Aosora
-- Ryuichi Sakamoto - Energy Flow
-- Ryuichi Sakamoto - Dawn
-- Ryuichi Sakamoto - Elmolo Dance
-- Ryuichi Sakamoto - World Citizen
-- Ryuichi Sakamoto - in the red
-- Ryuichi Sakamoto - andata
-- Ryuichi Sakamoto - fullmoon
-- Ryuichi Sakamoto - 20220123
+- 00:00:00 - Ryuichi Sakamoto - Plastic Bamboo
+- 00:06:00 - Ryuichi Sakamoto - riot in Lagos
+- 00:12:13 - Ryuichi Sakamoto - Venezia
+- 00:17:58 - Ryuichi Sakamoto - Merry Christmas Mr. Lawrence
+- 00:22:43 - Ryuichi Sakamoto - A Rain Song
+- 00:25:09 - Ryuichi Sakamoto - Kodo Kogen
+- 00:30:55 - Ryuichi Sakamoto - Risky
+- 00:36:59 - Ryuichi Sakamoto - Diabaram
+- 00:41:24 - Ryuichi Sakamoto - Triste
+- 00:45:47 - Ryuichi Sakamoto - Psychedelic Afternoon
+- 00:49:29 - Ryuichi Sakamoto - A Day in the Park
+- 00:57:08 - Ryuichi Sakamoto - Bibo No Aosora
+- 01:05:00 - Ryuichi Sakamoto - Energy Flow
+- 01:09:28 - Ryuichi Sakamoto - Dawn
+- 01:16:53 - Ryuichi Sakamoto - Elmolo Dance
+- 01:21:01 - Ryuichi Sakamoto - World Citizen
+- 01:27:11 - Ryuichi Sakamoto - in the red
+- 01:35:03 - Ryuichi Sakamoto - andata
+- 01:40:47 - Ryuichi Sakamoto - fullmoon
+- 01:49:13 - Ryuichi Sakamoto - 20220123
