@@ -13,10 +13,19 @@ MIX_TIMESTAMP=$(echo "$MIX_NAME" | cut -d- -f1)
 MIX_DATE=$(TZ="$MIX_TIMEZONE" date -d @"$MIX_TIMESTAMP" +"%A %B %-d, %Y")
 MIX_COVER=$(echo "$MIX_FRONT_MATTER" | jq -r .cover)
 MIX_MIXCLOUD=$(echo "$MIX_FRONT_MATTER" | jq -r '.mixcloud // empty')
-# "youtube": "<video id>" embeds a YouTube video instead of Mixcloud.
+# "youtube": "<video id or link>" embeds a YouTube video instead of Mixcloud.
 # "youtube": "" publishes the page without a player until the video is up.
 MIX_HAS_YOUTUBE=$(echo "$MIX_FRONT_MATTER" | jq -r 'has("youtube")')
 MIX_YOUTUBE=$(echo "$MIX_FRONT_MATTER" | jq -r '.youtube // empty')
+# Accept a share link (youtu.be/ID, youtube.com/watch?v=ID, /live/ID, ...) as well as a bare ID.
+MIX_YOUTUBE=$(echo "$MIX_YOUTUBE" | sed -E \
+	-e 's#^.*[?&]v=([A-Za-z0-9_-]{11}).*$#\1#' \
+	-e 's#^https?://[^/]+/(embed/|live/|shorts/)?([A-Za-z0-9_-]{11})([?&\#/].*)?$#\2#')
+
+if [ -n "$MIX_YOUTUBE" ] && ! echo "$MIX_YOUTUBE" | grep -Eq '^[A-Za-z0-9_-]{11}$'; then
+	echo "$MIX_PATH: can't find a YouTube video id in the \"youtube\" key" >&2
+	exit 1
+fi
 
 if [ -z "$MIX_MIXCLOUD" ] && [ "$MIX_HAS_YOUTUBE" != "true" ]; then
 	echo "$MIX_PATH has no mixcloud key, push it first: ./bin/author/push-mix.sh $MIX_PATH <audio> <cover>" >&2
