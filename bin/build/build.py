@@ -91,6 +91,10 @@ build always-rebuild: phony
 """
 
 fifo_name = 'build.ninja'
+# A build killed by a signal (e.g. SIGTERM/SIGHUP when the terminal closes)
+# skips the `finally` below and leaves the FIFO behind; clear it first.
+if os.path.lexists(fifo_name):
+    os.remove(fifo_name)
 os.mkfifo(fifo_name)
 
 try:
